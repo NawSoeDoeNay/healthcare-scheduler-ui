@@ -1,0 +1,40 @@
+<h2 mat-dialog-title>
+  {{ data ? 'Edit Doctor' : 'Add Doctor' }}
+</h2>
+
+<mat-dialog-content class="form">
+
+  <mat-form-field class="full-width">
+    <mat-label>Name</mat-label>
+    <input matInput [(ngModel)]="name">
+  </mat-form-field>
+
+  <mat-form-field class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="email">
+  </mat-form-field>
+
+  <mat-form-field class="full-width">
+    <mat-label>Specialization</mat-label>
+    <input matInput [(ngModel)]="specialization">
+  </mat-form-field>
+
+  <mat-form-field class="full-width">
+    <mat-label>Experience</mat-label>
+
+    <mat-select [(ngModel)]="experienceLevel">
+
+      <mat-option value="JUNIOR">0–3 years</mat-option>
+      <mat-option value="MID_LEVEL">3–7 years</mat-option>
+      <mat-option value="SENIOR">7+ years</mat-option>
+
+    </mat-select>
+
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">Save</button>
+</mat-dialog-actions>

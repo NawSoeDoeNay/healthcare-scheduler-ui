@@ -1,0 +1,60 @@
+<div style="display:flex; gap:20px; padding:20px; align-items:flex-start;">
+
+  <!-- LEFT: FORM -->
+  <mat-card style="width:400px;">
+    <h2>📅 Book Appointment</h2>
+
+    <!-- Patient -->
+    <mat-form-field appearance="fill" style="width:100%;">
+      <mat-label>Patient</mat-label>
+      <mat-select [(ngModel)]="patientId">
+        <mat-option *ngFor="let p of patients" [value]="p.id">
+          {{ p.name }} (ID: {{ p.id }})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Doctor -->
+    <mat-form-field appearance="fill" style="width:100%;">
+      <mat-label>Doctor</mat-label>
+      <mat-select [(ngModel)]="doctorId" (selectionChange)="onDoctorChange()">
+        <mat-option *ngFor="let d of doctors" [value]="d.id">
+          {{ d.name }} ({{ d.specialization }})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Selected time display -->
+    <p *ngIf="startTime" style="margin-top:10px; color:gray;">
+      Selected:
+      {{ startTime | date:'shortTime' }} - {{ endTime | date:'shortTime' }}
+    </p>
+
+    <button mat-raised-button color="primary" style="width:100%;" (click)="book()">
+      Book Appointment
+    </button>
+
+    <button
+  mat-raised-button
+  color="warn"
+  style="width:100%; margin-top:10px;"
+  [disabled]="!selectedAppointmentId"
+  (click)="cancelSelected()"
+>
+  Cancel Appointment
+</button>
+  </mat-card>
+
+  <!-- RIGHT: CALENDAR -->
+ 
+    <div *ngIf="isBrowser" style="flex:1;">
+      <full-calendar
+        *ngIf="calendarOptions"
+        [options]="calendarOptions">
+      </full-calendar>
+    <p style="color:gray; font-size:12px; margin-top:10px;">
+      Drag on calendar to select time slot
+    </p>
+  </div>
+
+</div>
